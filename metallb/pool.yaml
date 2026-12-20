@@ -1,0 +1,13 @@
+# Panel 1 ("before"): the same job done by MetalLB, for comparison.
+# Install: kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-native.yaml
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata: {name: general, namespace: metallb-system}
+spec:
+  addresses: ["172.18.250.200-172.18.250.220"]
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata: {name: l2, namespace: metallb-system}
+spec:
+  ipAddressPools: [general]

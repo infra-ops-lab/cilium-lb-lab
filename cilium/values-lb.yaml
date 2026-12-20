@@ -1,0 +1,10 @@
+kubeProxyReplacement: true        # required for L2 announcements
+k8sServiceHost: cilium-lb-control-plane
+k8sServicePort: 6443
+ipam: {mode: kubernetes}
+operator: {replicas: 1}
+l2announcements:
+  enabled: true                   # Cilium answers ARP for LoadBalancer IPs
+k8sClientRateLimit:               # leases renew through the API server
+  qps: 20
+  burst: 40

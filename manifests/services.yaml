@@ -1,0 +1,21 @@
+# shop: Cilium picks the next free IP
+apiVersion: v1
+kind: Service
+metadata: {name: shop, namespace: shop}
+spec:
+  type: LoadBalancer
+  selector: {app: shop}
+  ports: [{port: 80, targetPort: 80}]
+---
+# api: you choose the IP
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: api
+  annotations:
+    lbipam.cilium.io/ips: "172.18.250.210"
+spec:
+  type: LoadBalancer
+  selector: {app: api}
+  ports: [{port: 80, targetPort: 80}]

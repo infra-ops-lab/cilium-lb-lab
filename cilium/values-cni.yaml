@@ -1,0 +1,6 @@
+# Cilium as CNI + kube-proxy replacement. No LB features yet (MetalLB does that in the "before" state).
+kubeProxyReplacement: true
+k8sServiceHost: cilium-lb-control-plane
+k8sServicePort: 6443
+ipam: {mode: kubernetes}
+operator: {replicas: 1}
